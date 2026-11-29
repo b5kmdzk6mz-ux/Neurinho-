@@ -1124,7 +1124,7 @@ function viewProgresso(){
 
 /* ---------- acessibilidade ---------- */
 var ACCK='neurinho.acc';
-var ACCD={font:'pad',size:100,space:0,left:0,contrast:0,motion:0,big:0,ruler:0,tts:0,slow:0};
+var ACCD={tema:'auto',font:'pad',size:100,space:0,left:0,contrast:0,motion:0,big:0,ruler:0,tts:0,slow:0};
 var ACC=(function(){var o={};try{o=JSON.parse(localStorage.getItem(ACCK)||'{}')||{}}catch(e){}var r={};Object.keys(ACCD).forEach(function(k){r[k]=(o[k]!==undefined)?o[k]:ACCD[k]});return r})();
 function saveAcc(){try{localStorage.setItem(ACCK,JSON.stringify(ACC))}catch(e){}}
 var rulerBound=false,speaking=false;
@@ -1155,6 +1155,10 @@ function applyAcc(){
   var el=document.documentElement;if(!el||!el.classList)return;
   var cl=el.classList;
   ['a-font-leg','a-font-ver','a-font-dis','a-z115','a-z130','a-z150','a-space','a-left','a-contrast','a-nomotion','a-big','a-ruler','a-tts'].forEach(function(c){cl.remove(c)});
+  /* Aparência: automático segue o aparelho; claro e escuro ficam fixos */
+  if(ACC.tema==='claro')el.setAttribute('data-theme','light');else if(ACC.tema==='escuro')el.setAttribute('data-theme','dark');else el.removeAttribute('data-theme');
+  var dk=ACC.tema==='escuro'||(ACC.tema!=='claro'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',dk?'#120B22':'#F6EEFF');
   if(ACC.font==='leg')cl.add('a-font-leg');
   if(ACC.font==='dis')cl.add('a-font-dis');
   if(ACC.font==='ver')cl.add('a-font-ver');
@@ -1189,6 +1193,7 @@ function accCard(){
   function seg(k,opts){return '<div class="seg" style="grid-template-columns:repeat('+opts.length+',1fr)">'+opts.map(function(o){return '<button data-act="acc" data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(String(ACC[k])===String(o[0]))+'">'+o[1]+'</button>'}).join('')+'</div>'}
   function row(k,t,d){return '<button class="acc-row" data-act="acc" data-k="'+k+'" data-v="'+(ACC[k]?0:1)+'" aria-pressed="'+(!!ACC[k])+'"><span><b>'+t+'</b><small>'+d+'</small></span><span class="st">'+(ACC[k]?'Ligado':'Desligado')+'</span></button>'}
   var h='<div class="card" id="acc" style="display:flex;flex-direction:column;gap:14px"><h3>Acessibilidade e leitura</h3><p class="muted small">Ajustes para facilitar a leitura, inclusive para quem tem dislexia ou baixa visão. Cada pessoa se adapta de um jeito, então teste e fique com o que ajuda. Tudo fica salvo neste aparelho.</p>';
+  h+='<div class="field"><span>Aparência</span>'+seg('tema',[['auto','Automático'],['claro','Claro'],['escuro','Escuro']])+'<span class="muted small">Automático segue o modo claro ou escuro do aparelho.</span></div>';
   h+='<div class="field"><span>Fonte</span>'+seg('font',[['pad','Padrão'],['leg','Legível'],['dis','OpenDyslexic'],['ver','Verdana']])+'<span class="muted small">Legível usa a Atkinson Hyperlegible, criada para diferenciar bem letras parecidas (b, d, p, q). Na primeira vez precisa de internet para carregar; sem ela, usa a Verdana. OpenDyslexic é uma fonte desenhada para leitores com dislexia e funciona sem internet.</span></div>';
   h+='<div class="field"><span>Tamanho do texto</span>'+seg('size',[[100,'Normal'],[115,'Maior'],[130,'Grande'],[150,'Muito']])+'</div>';
   h+=row('space','Mais espaço entre letras, palavras e linhas','Deixa o texto mais arejado e fácil de acompanhar.');
@@ -2304,7 +2309,7 @@ document.addEventListener('click',function(e){
       break;
     case 'acc':
       var ak=D.k,av=D.v;
-      if(ak==='font')ACC.font=av;else if(ak==='size')ACC.size=+av;else ACC[ak]=(+av?1:0);
+      if(ak==='font'||ak==='tema')ACC[ak]=av;else if(ak==='size')ACC.size=+av;else ACC[ak]=(+av?1:0);
       if(ak==='tts'&&!ACC.tts){ACC.slow=0;ttsStop()}
       saveAcc();applyAcc();render();break;
     case 'accreset':ACC=JSON.parse(JSON.stringify(ACCD));ttsStop();saveAcc();applyAcc();render();break;

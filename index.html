@@ -15,27 +15,27 @@
 <title>Neurinho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Sniglet:wght@400;800&family=Playfair+Display:ital,wght@1,600;1,700&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: app de uma coluna feito para celular, conteúdo rolável e barra de abas fixa embaixo. */
 :root{
   /* Estética "Aura", a mesma do Sinapse: luz lilás, rosa, pêssego e céu, grão de papel e vidro fosco. */
   --bg:#F6EEFF; --surface:rgba(255,255,255,.74); --ink:#2A1B3D; --muted:#74658A; --line:rgba(120,90,180,.20);
-  --accent:#7A4FE0; --on-accent:#FFFFFF; --accent-soft:rgba(139,92,246,.14);
+  --sel-bg:#E4D7FF; --sel-ink:#5A33C2; --sel-line:#B99DF6; --accent:#7A4FE0; --on-accent:#FFFFFF; --accent-soft:rgba(139,92,246,.14);
   --sage:#8B7BEA; --sage-soft:rgba(199,214,255,.55); --rose:#E2549C; --rose-soft:rgba(255,194,221,.5); --sand:rgba(227,194,255,.45);
   --good:#6A4FD8; --good-soft:rgba(199,214,255,.6); --bad:#C9365A; --bad-soft:rgba(255,194,221,.6); --warn-soft:rgba(255,217,189,.65);
   --neuron:#FFC2DD; --neuron-dark:#E2549C;
   --a1:#E3C2FF; --a2:#FFC2DD; --a3:#FFD9BD; --a4:#C7D6FF;
   --glow:0 6px 22px rgba(196,88,196,.32); --shadow:0 2px 6px rgba(80,40,140,.06),0 14px 40px rgba(110,60,180,.12);
   --cta:linear-gradient(120deg,#8B5CF6 0%,#C35FD8 50%,#F2709F 100%);
-  --font-display:'Shrikhand',Georgia,serif;
-  --font-body:'Sniglet','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-serif:'Playfair Display',Georgia,serif;
+  --font-display:'Fredoka','Nunito',system-ui,sans-serif;
+  --font-body:'Fredoka','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-serif:var(--font-body);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#120B22; --surface:rgba(34,22,60,.66); --ink:#F7EFFF; --muted:#B8A8D6; --line:rgba(200,170,255,.18);
-    --accent:#BBA0FF; --on-accent:#1A0F30; --accent-soft:rgba(184,156,255,.18);
+    --sel-bg:#43306F; --sel-ink:#E6DAFF; --sel-line:#8D6FD6; --accent:#BBA0FF; --on-accent:#1A0F30; --accent-soft:rgba(184,156,255,.18);
     --sage:#BBA0FF; --sage-soft:rgba(110,130,230,.22); --rose:#FF8CC6; --rose-soft:rgba(142,42,110,.35); --sand:rgba(184,156,255,.14);
     --good:#C7B6FF; --good-soft:rgba(110,130,230,.25); --bad:#FF8FAB; --bad-soft:rgba(142,42,110,.35); --warn-soft:rgba(180,110,80,.28);
     --neuron:#FFC2DD; --neuron-dark:#FF8CC6;
@@ -45,7 +45,7 @@
 }
 :root[data-theme="dark"]{
     --bg:#120B22; --surface:rgba(34,22,60,.66); --ink:#F7EFFF; --muted:#B8A8D6; --line:rgba(200,170,255,.18);
-    --accent:#BBA0FF; --on-accent:#1A0F30; --accent-soft:rgba(184,156,255,.18);
+    --sel-bg:#43306F; --sel-ink:#E6DAFF; --sel-line:#8D6FD6; --accent:#BBA0FF; --on-accent:#1A0F30; --accent-soft:rgba(184,156,255,.18);
     --sage:#BBA0FF; --sage-soft:rgba(110,130,230,.22); --rose:#FF8CC6; --rose-soft:rgba(142,42,110,.35); --sand:rgba(184,156,255,.14);
     --good:#C7B6FF; --good-soft:rgba(110,130,230,.25); --bad:#FF8FAB; --bad-soft:rgba(142,42,110,.35); --warn-soft:rgba(180,110,80,.28);
     --neuron:#FFC2DD; --neuron-dark:#FF8CC6;
@@ -72,6 +72,9 @@ button{cursor:pointer}
 
 .top{display:flex; align-items:center; justify-content:space-between; gap:12px}
 .brand{font-family:var(--font-display); font-weight:400; font-size:22px; color:var(--accent)}
+.top-r{display:flex; align-items:center; gap:8px}
+.tema{flex:none; width:44px; height:44px; display:grid; place-items:center; padding:0; border:1.5px solid var(--line); border-radius:50%; background:var(--surface); color:var(--accent); cursor:pointer}
+.tema svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
 .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:var(--accent-soft); font-weight:800; font-size:14px}
 
 .card{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:16px}
@@ -105,8 +108,8 @@ button{cursor:pointer}
 
 .chips{display:flex; flex-wrap:wrap; gap:8px}
 .chip{border:1.5px solid var(--line); background:var(--surface); border-radius:999px; padding:8px 14px; font-weight:700; font-size:14px}
-.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
-.chip.mood[aria-pressed="true"]{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--sel-bg); color:var(--sel-ink); border-color:var(--sel-line)}
+:root.a-contrast .chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 
 .dot{display:inline-block; width:12px; height:12px; border-radius:50%; flex:none}
 .bar{height:8px; border-radius:99px; background:var(--sand); overflow:hidden}
@@ -227,17 +230,17 @@ h1{font-size:30px; letter-spacing:.2px}
 .btn:not(.ghost):not(.soft):not(.danger){background:var(--cta); color:#fff; box-shadow:var(--glow)}
 .tab[aria-current="page"]{border-radius:999px}
 .tag{border-radius:999px}
-/* Sniglet: o negrito dela é muito largo, então os textos usam a versão regular e só os botões ficam em negrito */
+/* Fredoka: arredondada e legível. Textos no regular, nomes e botões no seminegrito (600), nunca mais grosso que isso */
 body,b,strong,label,.label,.tab,.chip,.tag,.pill,.face .q,.face .a,.opt,.small,td,th,li,.nm,.name,select,input,textarea{font-weight:400}
-.face .q{font-size:22px}
-.btn{font-weight:800}
+.face .q{font-size:22px; font-weight:500}
+b,strong,.disc .name,.rs-row .nm,.btn{font-weight:600}
+label,.label,.tab,.chip,.tag,.pill{font-weight:500}
 .tab{font-size:11px}
-/* frases e subtítulos em itálico com serifa */
-h2,h3,.bubble{font-family:var(--font-serif); font-style:italic; font-weight:700; letter-spacing:.1px}
-h1+p,h1+.muted{font-family:var(--font-serif); font-style:italic; font-weight:600}
-:root.a-font-dis h2,:root.a-font-dis h3,:root.a-font-dis .bubble,:root.a-font-dis h1+p,
-:root.a-font-leg h2,:root.a-font-leg h3,:root.a-font-leg .bubble,:root.a-font-leg h1+p,
-:root.a-font-ver h2,:root.a-font-ver h3,:root.a-font-ver .bubble,:root.a-font-ver h1+p{font-family:var(--font-body); font-style:normal}
+/* títulos e frases na mesma família dos textos, sem itálico */
+h1,.brand,.btn.big,#blabel,.water .n,.stat b,.opt b{font-weight:600}
+h2,h3{font-weight:600; font-family:var(--font-body)}
+.bubble{font-weight:500}
+h1+p,h1+.muted{font-weight:400}
 /* ---------- acessibilidade ---------- */
 @font-face{font-family:'OpenDyslexic';src:url('OpenDyslexic-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'OpenDyslexic';src:url('OpenDyslexic-Bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
@@ -781,12 +784,16 @@ function mascot(size,stage,mood){
 }
 
 /* ---------- telas ---------- */
+function temaBtn(){
+  var dk=isDark();
+  return '<button class="tema" data-act="tema" aria-label="'+(dk?'Mudar para o modo claro':'Mudar para o modo noturno')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+(dk?'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>':'<path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/>')+'</svg></button>';
+}
 function viewHome(){
   var t=today(),c=counts('todas'),st=stageIdx(S.xp),ci=S.ci[t]||{},lg=S.log[t]||{n:0,pause:0};
   var phrase=(ci.humor&&ci.humor<=2)?LOWPH[openIdx%LOWPH.length]:PHRASES[openIdx];
   var n=LENS[S.len]||6;
   var ready=Math.min(n,c.tot);
-  var h='<div class="top"><span class="brand">Neurinho</span><span class="pill">Sequência: '+streak()+' '+plural(streak(),'dia','dias')+'</span></div>';
+  var h='<div class="top"><span class="brand">Neurinho</span><span class="top-r"><span class="pill">Sequência: '+streak()+' '+plural(streak(),'dia','dias')+'</span>'+temaBtn()+'</span></div>';
   h+=licBanner();
   h+='<div class="card hero">'+mascot(116,st,'happy')+'<div class="bubble"><div class="label" style="margin-bottom:4px">Oi'+(S.nome?', '+esc(S.nome):'')+'!</div>'+esc(phrase)+'</div></div>';
   h+='<button class="btn big" data-act="go-start" data-disc="todas">Estudar agora<small>'+ready+' '+plural(ready,'cartão','cartões')+', cerca de '+S.len+' min</small></button>';
@@ -1151,13 +1158,14 @@ function ensureAccEls(){
   }
 }
 function setTtsLabel(){var t=document.getElementById('ttsb');if(t)t.textContent=speaking?'Parar':'Ouvir'}
+function isDark(){return ACC.tema==='escuro'||(ACC.tema!=='claro'&&!!window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 function applyAcc(){
   var el=document.documentElement;if(!el||!el.classList)return;
   var cl=el.classList;
   ['a-font-leg','a-font-ver','a-font-dis','a-z115','a-z130','a-z150','a-space','a-left','a-contrast','a-nomotion','a-big','a-ruler','a-tts'].forEach(function(c){cl.remove(c)});
   /* Aparência: automático segue o aparelho; claro e escuro ficam fixos */
   if(ACC.tema==='claro')el.setAttribute('data-theme','light');else if(ACC.tema==='escuro')el.setAttribute('data-theme','dark');else el.removeAttribute('data-theme');
-  var dk=ACC.tema==='escuro'||(ACC.tema!=='claro'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  var dk=isDark();
   var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content',dk?'#120B22':'#F6EEFF');
   if(ACC.font==='leg')cl.add('a-font-leg');
   if(ACC.font==='dis')cl.add('a-font-dis');
@@ -1193,7 +1201,7 @@ function accCard(){
   function seg(k,opts){return '<div class="seg" style="grid-template-columns:repeat('+opts.length+',1fr)">'+opts.map(function(o){return '<button data-act="acc" data-k="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(String(ACC[k])===String(o[0]))+'">'+o[1]+'</button>'}).join('')+'</div>'}
   function row(k,t,d){return '<button class="acc-row" data-act="acc" data-k="'+k+'" data-v="'+(ACC[k]?0:1)+'" aria-pressed="'+(!!ACC[k])+'"><span><b>'+t+'</b><small>'+d+'</small></span><span class="st">'+(ACC[k]?'Ligado':'Desligado')+'</span></button>'}
   var h='<div class="card" id="acc" style="display:flex;flex-direction:column;gap:14px"><h3>Acessibilidade e leitura</h3><p class="muted small">Ajustes para facilitar a leitura, inclusive para quem tem dislexia ou baixa visão. Cada pessoa se adapta de um jeito, então teste e fique com o que ajuda. Tudo fica salvo neste aparelho.</p>';
-  h+='<div class="field"><span>Aparência</span>'+seg('tema',[['auto','Automático'],['claro','Claro'],['escuro','Escuro']])+'<span class="muted small">Automático segue o modo claro ou escuro do aparelho.</span></div>';
+  h+='<div class="field"><span>Aparência</span>'+seg('tema',[['auto','Automático'],['claro','Claro'],['escuro','Noturno']])+'<span class="muted small">Automático segue o modo claro ou escuro do aparelho. No Início, o botão de lua ou sol também troca.</span></div>';
   h+='<div class="field"><span>Fonte</span>'+seg('font',[['pad','Padrão'],['leg','Legível'],['dis','OpenDyslexic'],['ver','Verdana']])+'<span class="muted small">Legível usa a Atkinson Hyperlegible, criada para diferenciar bem letras parecidas (b, d, p, q). Na primeira vez precisa de internet para carregar; sem ela, usa a Verdana. OpenDyslexic é uma fonte desenhada para leitores com dislexia e funciona sem internet.</span></div>';
   h+='<div class="field"><span>Tamanho do texto</span>'+seg('size',[[100,'Normal'],[115,'Maior'],[130,'Grande'],[150,'Muito']])+'</div>';
   h+=row('space','Mais espaço entre letras, palavras e linhas','Deixa o texto mais arejado e fácil de acompanhar.');
@@ -2312,6 +2320,7 @@ document.addEventListener('click',function(e){
       if(ak==='font'||ak==='tema')ACC[ak]=av;else if(ak==='size')ACC.size=+av;else ACC[ak]=(+av?1:0);
       if(ak==='tts'&&!ACC.tts){ACC.slow=0;ttsStop()}
       saveAcc();applyAcc();render();break;
+    case 'tema':ACC.tema=isDark()?'claro':'escuro';saveAcc();applyAcc();render();var tb=document.querySelector('.tema');if(tb)tb.focus();break;
     case 'accreset':ACC=JSON.parse(JSON.stringify(ACCD));ttsStop();saveAcc();applyAcc();render();break;
     case 'accgo':go('progresso');var ax=document.getElementById('acc');if(ax&&ax.scrollIntoView)ax.scrollIntoView();break;
     case 'tts':ttsToggle();break;

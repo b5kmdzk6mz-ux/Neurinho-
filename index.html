@@ -15,7 +15,7 @@
 <title>Neurinho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Playfair+Display:ital,wght@1,600;1,700&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: app de uma coluna feito para celular, conteúdo rolável e barra de abas fixa embaixo. */
 :root{
@@ -28,9 +28,9 @@
   --a1:#E3C2FF; --a2:#FFC2DD; --a3:#FFD9BD; --a4:#C7D6FF;
   --glow:0 6px 22px rgba(196,88,196,.32); --shadow:0 2px 6px rgba(80,40,140,.06),0 14px 40px rgba(110,60,180,.12);
   --cta:linear-gradient(120deg,#8B5CF6 0%,#C35FD8 50%,#F2709F 100%);
-  --font-display:'Shrikhand',Georgia,serif;
+  --font-display:'Fredoka','Nunito',system-ui,sans-serif;
   --font-body:'Fredoka','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-serif:'Playfair Display',Georgia,serif;
+  --font-serif:var(--font-body);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -233,12 +233,11 @@ body,b,strong,label,.label,.tab,.chip,.tag,.pill,.face .q,.face .a,.opt,.small,t
 b,strong,.disc .name,.rs-row .nm,.btn{font-weight:600}
 label,.label,.tab,.chip,.tag,.pill{font-weight:500}
 .tab{font-size:11px}
-/* frases e subtítulos em itálico com serifa */
-h2,h3,.bubble{font-family:var(--font-serif); font-style:italic; font-weight:700; letter-spacing:.1px}
-h1+p,h1+.muted{font-family:var(--font-serif); font-style:italic; font-weight:600}
-:root.a-font-dis h2,:root.a-font-dis h3,:root.a-font-dis .bubble,:root.a-font-dis h1+p,
-:root.a-font-leg h2,:root.a-font-leg h3,:root.a-font-leg .bubble,:root.a-font-leg h1+p,
-:root.a-font-ver h2,:root.a-font-ver h3,:root.a-font-ver .bubble,:root.a-font-ver h1+p{font-family:var(--font-body); font-style:normal}
+/* títulos e frases na mesma família dos textos, sem itálico */
+h1,.brand,.btn.big,#blabel,.water .n,.stat b,.opt b{font-weight:600}
+h2,h3{font-weight:600; font-family:var(--font-body)}
+.bubble{font-weight:500}
+h1+p,h1+.muted{font-weight:400}
 /* ---------- acessibilidade ---------- */
 @font-face{font-family:'OpenDyslexic';src:url('OpenDyslexic-Regular.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'OpenDyslexic';src:url('OpenDyslexic-Bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}

@@ -21,7 +21,7 @@
 :root{
   /* Estética "Aura", a mesma do Sinapse: luz lilás, rosa, pêssego e céu, grão de papel e vidro fosco. */
   --bg:#F6EEFF; --surface:rgba(255,255,255,.74); --ink:#2A1B3D; --muted:#74658A; --line:rgba(120,90,180,.20);
-  --accent:#7A4FE0; --on-accent:#FFFFFF; --accent-soft:rgba(139,92,246,.14);
+  --sel-bg:#E4D7FF; --sel-ink:#5A33C2; --sel-line:#B99DF6; --accent:#7A4FE0; --on-accent:#FFFFFF; --accent-soft:rgba(139,92,246,.14);
   --sage:#8B7BEA; --sage-soft:rgba(199,214,255,.55); --rose:#E2549C; --rose-soft:rgba(255,194,221,.5); --sand:rgba(227,194,255,.45);
   --good:#6A4FD8; --good-soft:rgba(199,214,255,.6); --bad:#C9365A; --bad-soft:rgba(255,194,221,.6); --warn-soft:rgba(255,217,189,.65);
   --neuron:#FFC2DD; --neuron-dark:#E2549C;
@@ -35,7 +35,7 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#120B22; --surface:rgba(34,22,60,.66); --ink:#F7EFFF; --muted:#B8A8D6; --line:rgba(200,170,255,.18);
-    --accent:#BBA0FF; --on-accent:#1A0F30; --accent-soft:rgba(184,156,255,.18);
+    --sel-bg:#43306F; --sel-ink:#E6DAFF; --sel-line:#8D6FD6; --accent:#BBA0FF; --on-accent:#1A0F30; --accent-soft:rgba(184,156,255,.18);
     --sage:#BBA0FF; --sage-soft:rgba(110,130,230,.22); --rose:#FF8CC6; --rose-soft:rgba(142,42,110,.35); --sand:rgba(184,156,255,.14);
     --good:#C7B6FF; --good-soft:rgba(110,130,230,.25); --bad:#FF8FAB; --bad-soft:rgba(142,42,110,.35); --warn-soft:rgba(180,110,80,.28);
     --neuron:#FFC2DD; --neuron-dark:#FF8CC6;
@@ -45,7 +45,7 @@
 }
 :root[data-theme="dark"]{
     --bg:#120B22; --surface:rgba(34,22,60,.66); --ink:#F7EFFF; --muted:#B8A8D6; --line:rgba(200,170,255,.18);
-    --accent:#BBA0FF; --on-accent:#1A0F30; --accent-soft:rgba(184,156,255,.18);
+    --sel-bg:#43306F; --sel-ink:#E6DAFF; --sel-line:#8D6FD6; --accent:#BBA0FF; --on-accent:#1A0F30; --accent-soft:rgba(184,156,255,.18);
     --sage:#BBA0FF; --sage-soft:rgba(110,130,230,.22); --rose:#FF8CC6; --rose-soft:rgba(142,42,110,.35); --sand:rgba(184,156,255,.14);
     --good:#C7B6FF; --good-soft:rgba(110,130,230,.25); --bad:#FF8FAB; --bad-soft:rgba(142,42,110,.35); --warn-soft:rgba(180,110,80,.28);
     --neuron:#FFC2DD; --neuron-dark:#FF8CC6;
@@ -105,8 +105,8 @@ button{cursor:pointer}
 
 .chips{display:flex; flex-wrap:wrap; gap:8px}
 .chip{border:1.5px solid var(--line); background:var(--surface); border-radius:999px; padding:8px 14px; font-weight:700; font-size:14px}
-.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
-.chip.mood[aria-pressed="true"]{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--sel-bg); color:var(--sel-ink); border-color:var(--sel-line)}
+:root.a-contrast .chip[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 
 .dot{display:inline-block; width:12px; height:12px; border-radius:50%; flex:none}
 .bar{height:8px; border-radius:99px; background:var(--sand); overflow:hidden}
